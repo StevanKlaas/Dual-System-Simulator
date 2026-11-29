@@ -1288,8 +1288,8 @@ function fwhmFromMTF(aperture_mm, seeing_arcsec, guide_rms_arcsec, eps, pixel_sc
   return nu_half > 0 ? FWHM_FROM_NU_HALF / nu_half : 0;
 }
 
-const SIM_VERSION = "v1013";
-  const SIM_VERSION_NOTE = "Release notes (most recent first).\n\n\u2022 v1013 \u2014 Added the Astronomik CLS-CCD light-pollution filter: passbands ~450\u2013520 nm and ~640\u2013690 nm (H\u03b1 0.95, OIII 0.93), continuum and sky passed at 0.38 (about 2.5\u00d7 sky reduction for a continuum, LED-type sky).\n\n\u2022 v1012 \u2014 Image targets: the B/M/F probe rings and the region-probe disc now use the same Bright level as the SNR panel (the 99.5th-percentile brightness, black point subtracted) instead of the single brightest pixel. On M51 the nucleus is ~18\u00d7 above that level, so Medium had been landing on a galaxy core and Faint on the inner arms, and region-disc SNR read far too low. Faint now falls on the outer disc / bridge / tidal outskirts. SNR panel note explains the image-target definition of peak.\n\n\u2022 v1011 \u2014 The \u201cRender now\u201d button in the image panel was always red, even right after a render. It is now red only when a render is pending and shows a green \u201cRendered\u201d otherwise; the status line no longer says \u201cClick Render to apply\u201d after an automatic render.\n\n\u2022 v1010 \u2014 The built-in Hubble M51 is now the launch target. The start-up splash stays until the image has downloaded and both panels are rendered with it; if the file cannot be fetched the app falls back to the procedural spiral galaxy.\n\n\u2022 v1009 \u2014 New built-in target \u201cM51 Whirlpool \u00b7 Hubble (real linear data)\u201d: a linear, starless Hubble M51 (1428\u00d7940, 0.40\u2033/px) served from /targets/M51.fits, fetched on first selection and loaded through the normal FITS path with preset display defaults (black point 0.02, Intensity 1.00\u00d7, Shadows +0.10, Saturation 1.5\u00d7). Detection % for uploaded and built-in images is now referenced to the Bright-probe level (99.5th percentile) with the black point subtracted, instead of the single brightest pixel \u2014 a bright nucleus no longer pushes the whole target below threshold.\n\n\u2022 v1008 \u2014 Sampling view: \u201cNative\u201d renamed \u201cSame sky scale (averaged)\u201d (it box-averages a finer system onto the canvas), plus a new \u201cPer-pixel grain (1:1)\u201d mode that shows one sensor pixel per canvas pixel (nearest neighbour) so on-screen grain matches the per-pixel SNR panel, with a caption saying how many pixels are skipped. Region probe: added total signal in the disc (e\u207b), sensor pixels in the disc, SNR/arcsec\u00b2 median, and an A-vs-B / B-vs-A multiplier on every row; the disc\u2019s \u2033-across readout now uses the canvas scale (it used A\u2019s sensor pixel scale).\n\n\u2022 v1007 \u2014 Added the OmniVision OV50Q40 in native (unbinned) mode as \u201cDraco Planetary\u201d: 1.2 \u00b5m pixels, 8192\u00d76144. Read noise 1.4 e\u207b, full well 750 e\u207b and dark 0.00091 e\u207b/s/px at 0 \u00b0C, derived from the 2\u00d72-binned Draco DSO values assuming digital binning, so Draco Planetary at bin 2 reproduces Draco DSO. Sensor info line now shows sub-10k full wells to one decimal (was rounding 750 e\u207b to 1Ke).\n\n\u2022 v1006 \u2014 Added the OmniVision OV50Q40 sensor (Draco DSO): 2.4 \u00b5m pixels (2\u00d72-binned mode of the 50 MP chip, 4096\u00d73072, 1/1.3\u2033), read noise 2.8 e\u207b at HCG, full well 3000 e\u207b, dark current matched to the OS08B10. QE is a provisional 80% placeholder pending a measured value.\n\n\u2022 v1005 \u2014 Added the Draco Duo Band 13 nm (H\u03b1/OIII) filter: 13 nm on each line, transmission 0.90, continuum leak 0.078 (26 nm total passband, ~11.5\u00d7 sky suppression vs UV/IR cut). Sits between the 20/30 nm Duo-band and the 7 nm L-eXtreme in the dropdown, ordered by bandwidth.\n\n\u2022 v1004 \u2014 Added the L-Ultimate 3 nm/3 nm dual-band filter: H\u03b1 and OIII transmission 0.90, continuum leak 0.018 (6 nm total passband, ~50\u00d7 sky suppression vs UV/IR cut \u2014 the narrowest option, crushing the sky ~2.4\u00d7 harder than the 7 nm L-eXtreme).\n\n\u2022 v1003 \u2014 OS08B10 dark current corrected to its measured S50 Pro model I(T)=0.178\u00b72^((T\u221227.5)/4.90): dark_0c 0.00687 \u2192 0.00364 e\u207b/s/px (doubling 4.90 unchanged). The sensor runs ~1.9\u00d7 cooler than the ASI585, not equal to it \u2014 the earlier placeholder overstated its dark current ~2\u00d7. ASI585 dark model checked against its own measured curve and left unchanged (within ~6% across \u221220..30 \u00b0C).\n\n\u2022 v1002 \u2014 ASI585 read noise / full well corrected against a measured SharpCap gain table: HCG point is now the real gain-200 row (read noise 1.04 e\u207b, HCG full well 3794 e\u207b) instead of 0.7 e\u207b / 2500 e\u207b \u2014 the old 0.7 floor only exists at gain 600 where the well collapses to ~35 e\u207b (unusable), so it was flattering the sensor. Linear full well set to the measured 39369 e\u207b. OS08B10 values confirmed against its own measured table (gain 150: 0.86 e\u207b, 2809 e\u207b) \u2014 no change.\n\n\u2022 v1001 \u2014 OS08B10: pixel size and sensor dimensions set to match the ASI585 (2.9 \u00b5m, 11.1\u00d76.3 mm, 1/1.2\u2033), peak QE 84%.\n\n\u2022 v1000 \u2014 Added the OmniVision OS08B10 sensor (Seestar S50 Pro): read noise 0.86 e\u207b, full well 2809 e\u207b, dark current matched to the ASI585.\n\n\u2022 v999 \u2014 Region probe (interactive). A draggable, resizable disc over the A/B (and flash) canvases measures SNR and its noise components for the enclosed sky region: per-pixel SNR (mean & median), SNR/arcsec\u00b2 with \u00d7N vs the other system, and region-mean sky/dark/read/signal-shot noise in electrons. Gated to Match-zoom (both panels share a pixel scale, so one disc probes the identical sky region in A and B); the same disc persists across the Flash A/B blink. Drizzled regions carry the noise-correlation caveat. Built on the v998 regionStats math (validated to reproduce the point-probe SNR).\n\n\u2022 v998 \u2014 Region-probe math layer (data only; UI next): each derived system exposes regionStats(fractions) that reuses the per-pixel noise model over an arbitrary set of enclosed pixels and returns mean & median per-pixel SNR, SNR/arcsec\u00b2, region-mean noise components (sky/dark/read/FPN/signal), and a correlated flag for drizzled data. Validated that a full-frame region reproduces the point-probe SNR.\n\n\u2022 v997 \u2014 Rewrote the \u201cDetected % of target\u201d ? popover in plainer language: the 3\u03c3-per-arcsec\u00b2 idea, why the metric is per-arcsec\u00b2 rather than per-pixel (binning/drizzle can\u2019t inflate it), and the two flavours reported (extended detection % at 3\u03c3 and point-source m_lim at 5\u03c3).\n\n\u2022 v996 \u2014 Follow-up to v995: the display stretch anchor (peakRate) now also scales by 1/drizzle\u00b2, in both the per-system equal-brightness path and the shared-stretch path. v995 correctly lowered each drizzled pixel to its 1/drizzle\u00b2 photon share, but the white point still referenced the native peak, so the drizzled panel rendered ~9\u00d7 too dark. Anchor and pixels now share the same per-pixel scale \u2014 equal-brightness matching holds, and drizzled vs non-drizzled differ only in real noise/sampling, not overall brightness.\n\n\u2022 v995 \u2014 Critical drizzle render fix. The synthetic image painted each drizzled output pixel with the full native-pixel photon count instead of its 1/drizzle\u00b2 share, so a 3\u00d7 drizzle gave every one of 9 pixels the whole flux \u2014 effectively 9\u00d7 the photons, lifting per-pixel SNR by \u00d73 and faking a bigger-aperture / darker-sky look (smoother background, faint arms and clusters climbing out of the noise). The electron means (signal, sky, dark) now divide by drizzle\u00b2, giving each finer pixel its correct photon share and an identical background noise floor per unit sky area whether drizzled or not. Star-peak normalization (native scale) and read noise (per readout pixel) unaffected. This is the render-side counterpart to the v994 statistics fix.\n\n\u2022 v994 \u2014 Honest drizzle model. Drizzle still divides photons across D\u00b2 output pixels (per-pixel SNR \u00d71/D), but it is now only credited with *recovering* detail when the per-frame data is undersampled (< ~1.4 px/FWHM) and dithered (assumed present) \u2014 on well/over-sampled data it adds no resolution, only a smoother look from the eye integrating over more pixels. And because the drizzle kernel spreads each photon across neighbouring output pixels, the per-pixel \u03c3 is flagged as noise-correlated (it understates the true noise per resolution element); the honest, drizzle-invariant figure is SNR/arcsec\u00b2. A per-system verdict now states which case applies.\n\n\u2022 v993 \u2014 Fixed point-source m_lim improving ~0.75 mag per binning step: the background variance used native sky/dark rates while read noise was binned and the aperture shrank as 1/bin_area. Now uses binned rates \u2014 m_lim is exactly binning-invariant.\n\n\u2022 v992 \u2014 Documentation swept for the retired PSF model (\u00a72.2/2.6/2.8/3.3, analysis table, in-app caption): all now describe the exact convolved-profile FWHM with the Hankel equation; Image FWHM readouts use the exact delivered value.\n\n\u2022 v991 \u2014 PSF FWHM measured EXACTLY on the convolved profile (OTF product \u2192 inverse Hankel \u2192 half-maximum). Corrects the v990 MTF=\u00bd crossing (~10% wide) and removes the obstruction fudge constant. Verified to ~0.1%.\n\n\u2022 v989 \u2014 System B default is a real instrument (Celestron Origin 152 mm f/2.2, 41% obstruction); sampling verdict re-centred on Q = FWHM/1.6 (bands 1.4\u20132.2), target \u2033/px shown.\n\n\u2022 v988 \u2014 Embedded the Parameter Effects Guide as a modal (gold header button).\n\n\u2022 v984\u2013v987 \u2014 Procedural Reflection Nebula (Faint): wide field, spread illuminators, IFN cirrus, veiled illuminator, organic dust with dark lanes.\n\n\u2022 v980\u2013v983 \u2014 Realism-imperfection strengths retuned; upload blur edge reverted to clamp; IMX415 sensor added.\n\n\u2022 v960\u2013v979 \u2014 SNR/arcsec\u00b2 + \u00d7N; detection-fraction metric; GPU galaxy path removed; dual PNG/GIF flash export; boot-splash fix; Whites slider.\n\nv100\u2013v959 \u2014 (archived) Full lineage in git history.";
+const SIM_VERSION = "v1014";
+  const SIM_VERSION_NOTE = "Release notes (most recent first).\n\n\u2022 v1014 \u2014 Draco (OV50Q40) sensors rebuilt from Cuiv\u2019s measured sensor analysis. Draco DSO (HCG, gain 160): read noise 1.67 e\u207b (inferred from the thermal-noise data; was 2.8), full well 2,140 e\u207b (12-bit ADC clip; was 3,000), dark current 0.0106 e\u207b/s/px at 0 \u00b0C doubling every 6.23 \u00b0C (measured; was borrowed from the S50 Pro), pixel 2.394 \u00b5m. New Draco DSO (LCG, gain 90): 19.2 e\u207b, 25,000 e\u207b. New Draco DSO (HDR, modeled): HCG read noise with the LCG ceiling (1.67 e\u207b, 25,000 e\u207b). Draco Planetary is now the native 1.197 \u00b5m centre crop (4096\u00d73072) the Draco delivers, with noise derived from the DSO mode. QE is still a 0.80 placeholder.\n\n\u2022 v1013 \u2014 Added the Astronomik CLS-CCD light-pollution filter: passbands ~450\u2013520 nm and ~640\u2013690 nm (H\u03b1 0.95, OIII 0.93), continuum and sky passed at 0.38 (about 2.5\u00d7 sky reduction for a continuum, LED-type sky).\n\n\u2022 v1012 \u2014 Image targets: the B/M/F probe rings and the region-probe disc now use the same Bright level as the SNR panel (the 99.5th-percentile brightness, black point subtracted) instead of the single brightest pixel. On M51 the nucleus is ~18\u00d7 above that level, so Medium had been landing on a galaxy core and Faint on the inner arms, and region-disc SNR read far too low. Faint now falls on the outer disc / bridge / tidal outskirts. SNR panel note explains the image-target definition of peak.\n\n\u2022 v1011 \u2014 The \u201cRender now\u201d button in the image panel was always red, even right after a render. It is now red only when a render is pending and shows a green \u201cRendered\u201d otherwise; the status line no longer says \u201cClick Render to apply\u201d after an automatic render.\n\n\u2022 v1010 \u2014 The built-in Hubble M51 is now the launch target. The start-up splash stays until the image has downloaded and both panels are rendered with it; if the file cannot be fetched the app falls back to the procedural spiral galaxy.\n\n\u2022 v1009 \u2014 New built-in target \u201cM51 Whirlpool \u00b7 Hubble (real linear data)\u201d: a linear, starless Hubble M51 (1428\u00d7940, 0.40\u2033/px) served from /targets/M51.fits, fetched on first selection and loaded through the normal FITS path with preset display defaults (black point 0.02, Intensity 1.00\u00d7, Shadows +0.10, Saturation 1.5\u00d7). Detection % for uploaded and built-in images is now referenced to the Bright-probe level (99.5th percentile) with the black point subtracted, instead of the single brightest pixel \u2014 a bright nucleus no longer pushes the whole target below threshold.\n\n\u2022 v1008 \u2014 Sampling view: \u201cNative\u201d renamed \u201cSame sky scale (averaged)\u201d (it box-averages a finer system onto the canvas), plus a new \u201cPer-pixel grain (1:1)\u201d mode that shows one sensor pixel per canvas pixel (nearest neighbour) so on-screen grain matches the per-pixel SNR panel, with a caption saying how many pixels are skipped. Region probe: added total signal in the disc (e\u207b), sensor pixels in the disc, SNR/arcsec\u00b2 median, and an A-vs-B / B-vs-A multiplier on every row; the disc\u2019s \u2033-across readout now uses the canvas scale (it used A\u2019s sensor pixel scale).\n\n\u2022 v1007 \u2014 Added the OmniVision OV50Q40 in native (unbinned) mode as \u201cDraco Planetary\u201d: 1.2 \u00b5m pixels, 8192\u00d76144. Read noise 1.4 e\u207b, full well 750 e\u207b and dark 0.00091 e\u207b/s/px at 0 \u00b0C, derived from the 2\u00d72-binned Draco DSO values assuming digital binning, so Draco Planetary at bin 2 reproduces Draco DSO. Sensor info line now shows sub-10k full wells to one decimal (was rounding 750 e\u207b to 1Ke).\n\n\u2022 v1006 \u2014 Added the OmniVision OV50Q40 sensor (Draco DSO): 2.4 \u00b5m pixels (2\u00d72-binned mode of the 50 MP chip, 4096\u00d73072, 1/1.3\u2033), read noise 2.8 e\u207b at HCG, full well 3000 e\u207b, dark current matched to the OS08B10. QE is a provisional 80% placeholder pending a measured value.\n\n\u2022 v1005 \u2014 Added the Draco Duo Band 13 nm (H\u03b1/OIII) filter: 13 nm on each line, transmission 0.90, continuum leak 0.078 (26 nm total passband, ~11.5\u00d7 sky suppression vs UV/IR cut). Sits between the 20/30 nm Duo-band and the 7 nm L-eXtreme in the dropdown, ordered by bandwidth.\n\n\u2022 v1004 \u2014 Added the L-Ultimate 3 nm/3 nm dual-band filter: H\u03b1 and OIII transmission 0.90, continuum leak 0.018 (6 nm total passband, ~50\u00d7 sky suppression vs UV/IR cut \u2014 the narrowest option, crushing the sky ~2.4\u00d7 harder than the 7 nm L-eXtreme).\n\n\u2022 v1003 \u2014 OS08B10 dark current corrected to its measured S50 Pro model I(T)=0.178\u00b72^((T\u221227.5)/4.90): dark_0c 0.00687 \u2192 0.00364 e\u207b/s/px (doubling 4.90 unchanged). The sensor runs ~1.9\u00d7 cooler than the ASI585, not equal to it \u2014 the earlier placeholder overstated its dark current ~2\u00d7. ASI585 dark model checked against its own measured curve and left unchanged (within ~6% across \u221220..30 \u00b0C).\n\n\u2022 v1002 \u2014 ASI585 read noise / full well corrected against a measured SharpCap gain table: HCG point is now the real gain-200 row (read noise 1.04 e\u207b, HCG full well 3794 e\u207b) instead of 0.7 e\u207b / 2500 e\u207b \u2014 the old 0.7 floor only exists at gain 600 where the well collapses to ~35 e\u207b (unusable), so it was flattering the sensor. Linear full well set to the measured 39369 e\u207b. OS08B10 values confirmed against its own measured table (gain 150: 0.86 e\u207b, 2809 e\u207b) \u2014 no change.\n\n\u2022 v1001 \u2014 OS08B10: pixel size and sensor dimensions set to match the ASI585 (2.9 \u00b5m, 11.1\u00d76.3 mm, 1/1.2\u2033), peak QE 84%.\n\n\u2022 v1000 \u2014 Added the OmniVision OS08B10 sensor (Seestar S50 Pro): read noise 0.86 e\u207b, full well 2809 e\u207b, dark current matched to the ASI585.\n\n\u2022 v999 \u2014 Region probe (interactive). A draggable, resizable disc over the A/B (and flash) canvases measures SNR and its noise components for the enclosed sky region: per-pixel SNR (mean & median), SNR/arcsec\u00b2 with \u00d7N vs the other system, and region-mean sky/dark/read/signal-shot noise in electrons. Gated to Match-zoom (both panels share a pixel scale, so one disc probes the identical sky region in A and B); the same disc persists across the Flash A/B blink. Drizzled regions carry the noise-correlation caveat. Built on the v998 regionStats math (validated to reproduce the point-probe SNR).\n\n\u2022 v998 \u2014 Region-probe math layer (data only; UI next): each derived system exposes regionStats(fractions) that reuses the per-pixel noise model over an arbitrary set of enclosed pixels and returns mean & median per-pixel SNR, SNR/arcsec\u00b2, region-mean noise components (sky/dark/read/FPN/signal), and a correlated flag for drizzled data. Validated that a full-frame region reproduces the point-probe SNR.\n\n\u2022 v997 \u2014 Rewrote the \u201cDetected % of target\u201d ? popover in plainer language: the 3\u03c3-per-arcsec\u00b2 idea, why the metric is per-arcsec\u00b2 rather than per-pixel (binning/drizzle can\u2019t inflate it), and the two flavours reported (extended detection % at 3\u03c3 and point-source m_lim at 5\u03c3).\n\n\u2022 v996 \u2014 Follow-up to v995: the display stretch anchor (peakRate) now also scales by 1/drizzle\u00b2, in both the per-system equal-brightness path and the shared-stretch path. v995 correctly lowered each drizzled pixel to its 1/drizzle\u00b2 photon share, but the white point still referenced the native peak, so the drizzled panel rendered ~9\u00d7 too dark. Anchor and pixels now share the same per-pixel scale \u2014 equal-brightness matching holds, and drizzled vs non-drizzled differ only in real noise/sampling, not overall brightness.\n\n\u2022 v995 \u2014 Critical drizzle render fix. The synthetic image painted each drizzled output pixel with the full native-pixel photon count instead of its 1/drizzle\u00b2 share, so a 3\u00d7 drizzle gave every one of 9 pixels the whole flux \u2014 effectively 9\u00d7 the photons, lifting per-pixel SNR by \u00d73 and faking a bigger-aperture / darker-sky look (smoother background, faint arms and clusters climbing out of the noise). The electron means (signal, sky, dark) now divide by drizzle\u00b2, giving each finer pixel its correct photon share and an identical background noise floor per unit sky area whether drizzled or not. Star-peak normalization (native scale) and read noise (per readout pixel) unaffected. This is the render-side counterpart to the v994 statistics fix.\n\n\u2022 v994 \u2014 Honest drizzle model. Drizzle still divides photons across D\u00b2 output pixels (per-pixel SNR \u00d71/D), but it is now only credited with *recovering* detail when the per-frame data is undersampled (< ~1.4 px/FWHM) and dithered (assumed present) \u2014 on well/over-sampled data it adds no resolution, only a smoother look from the eye integrating over more pixels. And because the drizzle kernel spreads each photon across neighbouring output pixels, the per-pixel \u03c3 is flagged as noise-correlated (it understates the true noise per resolution element); the honest, drizzle-invariant figure is SNR/arcsec\u00b2. A per-system verdict now states which case applies.\n\n\u2022 v993 \u2014 Fixed point-source m_lim improving ~0.75 mag per binning step: the background variance used native sky/dark rates while read noise was binned and the aperture shrank as 1/bin_area. Now uses binned rates \u2014 m_lim is exactly binning-invariant.\n\n\u2022 v992 \u2014 Documentation swept for the retired PSF model (\u00a72.2/2.6/2.8/3.3, analysis table, in-app caption): all now describe the exact convolved-profile FWHM with the Hankel equation; Image FWHM readouts use the exact delivered value.\n\n\u2022 v991 \u2014 PSF FWHM measured EXACTLY on the convolved profile (OTF product \u2192 inverse Hankel \u2192 half-maximum). Corrects the v990 MTF=\u00bd crossing (~10% wide) and removes the obstruction fudge constant. Verified to ~0.1%.\n\n\u2022 v989 \u2014 System B default is a real instrument (Celestron Origin 152 mm f/2.2, 41% obstruction); sampling verdict re-centred on Q = FWHM/1.6 (bands 1.4\u20132.2), target \u2033/px shown.\n\n\u2022 v988 \u2014 Embedded the Parameter Effects Guide as a modal (gold header button).\n\n\u2022 v984\u2013v987 \u2014 Procedural Reflection Nebula (Faint): wide field, spread illuminators, IFN cirrus, veiled illuminator, organic dust with dark lanes.\n\n\u2022 v980\u2013v983 \u2014 Realism-imperfection strengths retuned; upload blur edge reverted to clamp; IMX415 sensor added.\n\n\u2022 v960\u2013v979 \u2014 SNR/arcsec\u00b2 + \u00d7N; detection-fraction metric; GPU galaxy path removed; dual PNG/GIF flash export; boot-splash fix; Whites slider.\n\nv100\u2013v959 \u2014 (archived) Full lineage in git history.";
 
   // ============================================================
   // v220: Embedded documentation. Three sections — Description,
@@ -1299,7 +1299,7 @@ const SIM_VERSION = "v1013";
   // ============================================================
   const DOC_HTML = `
 <div class="doc-root">
-<h1 class="doc-title">Two Systems · Two Skies <span class="version-pill">v1013</span></h1>
+<h1 class="doc-title">Two Systems · Two Skies <span class="version-pill">v1014</span></h1>
 
 <p class="subtitle">Side-by-side dual-rig astrophotography simulator — application overview, indicator glossary, and the physics behind every number.</p>
 
@@ -1860,48 +1860,113 @@ const SIM_VERSION = "v1013";
       hcg_gain: 100,
     },
     ov50q40: {
-      name: "OmniVision OV50Q40 — Draco DSO",
-      // 50 MP native (8192x6144 @ 1.2 um); modelled in its 2.4 um (2x2 binned)
-      // output mode -> 4096x3072, 9.83x7.37 mm, 1/1.3" optical format.
-      pixel_um: 2.4,
+      name: "OmniVision OV50Q40 — Draco DSO (HCG)",
+      // v1014: values from Cuiv's measured Draco sensor analysis
+      // (dracosensoranalysis.base44.app). Deep-sky readout = 2x2-binned output of the
+      // 50 MP / 1.197 um chip -> 2.394 um, 4096x3072, 9.81x7.35 mm
+      // (1.652 x 1.239 deg at 340 mm; Dwarflab quotes 1.649 x 1.238 deg).
+      pixel_um: 2.394,
       width_px: 4096, height_px: 3072,
-      width_mm: 9.83, height_mm: 7.37,
+      width_mm: 9.81, height_mm: 7.35,
+      format: "1/1.3\"",
+      // Full well / (e-/ADU) = ~3836 ADU at all 8 measured LCG gains -> 12-bit ADC clip.
+      adc_bits: 12,
+      // QE not published -- provisional placeholder.
+      qe_peak: 0.80,
+      // HCG gain-160 read noise, INFERRED: the site's thermal "noise-equivalent rate" r obeys
+      // sigma^2 = sigma0^2 + r*t on its 60 s darks; all six rows (8-29 C) give
+      // sigma0 = 1.668-1.680 e-. (The HCG tables themselves are chart-only on the site.)
+      read_noise_hcg: 1.67,
+      // HCG full well not published. The 12-bit output clips at ~3836 ADU, so at the same
+      // gain index HCG very likely holds no more than LCG gain 160 does (2140 e-): upper bound.
+      hcg_full_well: 2140,
+      hcg_gain: 160,
+      // reference point shown in the panel: LCG gain 90 (largest measured full well)
+      full_well: 25000,
+      fw_ref_label: "@ LCG gain 90",
+      // Measured dark (HCG 160, 60 s darks, 8-29 C): I(T) = 0.03223 * 2^((T-10)/6.232)
+      // e-/px/s -> D(0C) = 0.0106, doubling 6.23 C. It is a noise-equivalent rate, so it
+      // includes anything that grows with exposure (amp glow etc.) -- what sqrt(D t) needs.
+      // Reported sensor temperature: 31.0 C with cooling off, 15.5 C with cooling on.
+      dark_0c: 0.0106,
+      doubling_C: 6.23,
+    },
+    ov50q40l: {
+      name: "OmniVision OV50Q40 — Draco DSO (LCG)",
+      // v1014: deep-sky readout, low conversion gain, gain 90 (measured):
+      // full well 25,000 e-, 6.518 e-/ADU, read noise 19.2 e-, 10.35 stops DR.
+      // Other measured LCG points (gain: full well e- / read noise e-):
+      //   100: 17400/13.0  110: 12200/10.4  120: 8510/9.04  130: 6090/8.21
+      //   140: 4260/7.36   150: 3020/6.69   160: 2140/6.23
+      pixel_um: 2.394,
+      width_px: 4096, height_px: 3072,
+      width_mm: 9.81, height_mm: 7.35,
       format: "1/1.3\"",
       adc_bits: 12,
-      // QE not supplied -- provisional placeholder, replace with measured value.
+      qe_peak: 0.80,        // same provisional placeholder as Draco DSO (HCG)
+      mode_label: "LCG",
+      // read_noise_hcg / hcg_full_well are the sim's operating-point fields
+      read_noise_hcg: 19.2,
+      hcg_full_well: 25000,
+      hcg_gain: 90,
+      full_well: 25000,
+      fw_ref_label: "@ LCG gain 90",
+      // dark current in e- does not depend on conversion gain -> same measured curve
+      dark_0c: 0.0106,
+      doubling_C: 6.23,
+    },
+    ov50q40h: {
+      name: "OmniVision OV50Q40 — Draco DSO (HDR, modeled)",
+      // v1014: MODELED dual-conversion-gain HDR. The chip reads each exposure at HCG and
+      // LCG and merges them; no measured HDR data exist (the site also labels HDR "modeled").
+      // Ideal merge: HCG gain-160 read noise below the knee, LCG gain-90 ceiling above it.
+      // Knee ~2,140 e-/px/sub (HCG clip). Above it the LCG read noise (19.2 e-) applies, but
+      // shot noise there is >= 46 e-, so total noise rises <= 8% at the knee and less above.
+      // The sim holds read noise at 1.67 e- throughout, so it flatters only pixels above the
+      // knee (star cores, bright nuclei), never the faint sky-limited regime.
+      pixel_um: 2.394,
+      width_px: 4096, height_px: 3072,
+      width_mm: 9.81, height_mm: 7.35,
+      format: "1/1.3\"",
+      // merged linear output needs ~14 stops; assumed 16-bit (affects the e-/ADU readout only)
+      adc_bits: 16,
       qe_peak: 0.80,
-      read_noise_hcg: 2.8,
-      full_well: 3000,
-      // dark current matched to the OS08B10 measured model (D(0C)=0.00364, doubling 4.9 C)
-      dark_0c: 0.00364,
-      doubling_C: 4.9,
-      // single conversion gain at the HCG point supplied
-      hcg_full_well: 3000,
-      hcg_gain: 100,
+      mode_text: "HDR merge (HCG gain 160 + LCG gain 90)",
+      fw_mode_label: "HDR",
+      read_noise_hcg: 1.67,
+      hcg_full_well: 25000,
+      hcg_gain: 160,
+      full_well: 25000,
+      fw_ref_label: "@ LCG gain 90",
+      dark_0c: 0.0106,
+      doubling_C: 6.23,
     },
     ov50q40p: {
       name: "OmniVision OV50Q40 — Draco Planetary",
-      // Native (unbinned) mode of the same 50 MP chip as "Draco DSO":
-      // 8192x6144 @ 1.2 um, 9.83x7.37 mm, 1/1.3". Values derived from the
-      // 2x2-binned DSO mode assuming DIGITAL binning (4 pixels read and summed):
-      //   read noise  2.8 / sqrt(4) = 1.4 e-
-      //   full well   3000 / 4      = 750 e-
-      //   dark        0.00364 / 4   = 0.00091 e-/s/px at 0 C (same doubling)
-      // With this, Draco Planetary + bin 2 in the simulator reproduces Draco DSO.
+      // v1014: the planetary readout is native 1x1 (1.197 um) cropped to ~12 MP in Cuiv's
+      // tested files: 4096x3072 centre crop, 4.90x3.68 mm -- half the width and height of
+      // the deep-sky field (Dwarflab keeps the full 50 MP for the Moon).
+      // Noise is not published for this readout; derived from Draco DSO (HCG) assuming
+      // DIGITAL 2x2 binning (4 pixels read and summed):
+      //   read noise  1.67 / sqrt(4) = 0.84 e-
+      //   full well   2140 / 4       = 535 e-
+      //   dark        0.0106 / 4     = 0.00265 e-/s/px at 0 C (same 6.23 C doubling)
+      // With this, Draco Planetary + bin 2 reproduces Draco DSO (HCG) per pixel.
       // If the chip bins in the charge domain instead, native read noise would be
-      // close to 2.8 e- rather than 1.4 e-.
-      pixel_um: 1.2,
-      width_px: 8192, height_px: 6144,
-      width_mm: 9.83, height_mm: 7.37,
-      format: "1/1.3\"",
+      // close to 1.67 e- rather than 0.84 e-.
+      pixel_um: 1.197,
+      width_px: 4096, height_px: 3072,
+      width_mm: 4.90, height_mm: 3.68,
+      format: "1/1.3\" chip, centre crop",
       adc_bits: 12,
-      qe_peak: 0.80,        // same provisional placeholder as Draco DSO
-      read_noise_hcg: 1.4,
-      full_well: 750,
-      dark_0c: 0.00091,
-      doubling_C: 4.9,
-      hcg_full_well: 750,
-      hcg_gain: 100,
+      qe_peak: 0.80,        // same provisional placeholder as Draco DSO (HCG)
+      read_noise_hcg: 0.84,
+      hcg_full_well: 535,
+      hcg_gain: 160,
+      full_well: 6250,
+      fw_ref_label: "@ LCG gain 90 (derived)",
+      dark_0c: 0.00265,
+      doubling_C: 6.23,
     },
     asi533: {
       name: "ASI533 (IMX533)",
@@ -13322,13 +13387,13 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
               <span style={{ color }}> {((SENSORS[sys.sensor].width_px * SENSORS[sys.sensor].height_px) / 1e6).toFixed(1)} MP</span>
             </div>
             <div>
-              <span style={{ color: "#9aa5bb" }}>Operating mode:</span> HCG @ gain <span style={{ color }}>{SENSORS[sys.sensor].hcg_gain}</span> · 
+              <span style={{ color: "#9aa5bb" }}>Operating mode:</span> {SENSORS[sys.sensor].mode_text ? <span style={{ color }}>{SENSORS[sys.sensor].mode_text}</span> : <>{SENSORS[sys.sensor].mode_label || "HCG"} @ gain <span style={{ color }}>{SENSORS[sys.sensor].hcg_gain}</span></>} · 
               <span style={{ color }}> {(SENSORS[sys.sensor].hcg_full_well / Math.pow(2, SENSORS[sys.sensor].adc_bits)).toFixed(2)}e⁻/ADU</span>
             </div>
             <div>
               <span style={{ color: "#9aa5bb" }}>Full well:</span> 
-              <span style={{ color }}> {(SENSORS[sys.sensor].hcg_full_well/1000).toFixed(SENSORS[sys.sensor].hcg_full_well < 10000 ? 1 : 0)}Ke</span> @ HCG · 
-              <span style={{ color: "#6a7894" }}>{(SENSORS[sys.sensor].full_well/1000).toFixed(SENSORS[sys.sensor].full_well < 10000 ? 1 : 0)}Ke @ gain 0</span> · 
+              <span style={{ color }}> {(SENSORS[sys.sensor].hcg_full_well/1000).toFixed(SENSORS[sys.sensor].hcg_full_well < 10000 ? 1 : 0)}Ke</span> @ {SENSORS[sys.sensor].fw_mode_label || SENSORS[sys.sensor].mode_label || "HCG"} · 
+              <span style={{ color: "#6a7894" }}>{(SENSORS[sys.sensor].full_well/1000).toFixed(SENSORS[sys.sensor].full_well < 10000 ? 1 : 0)}Ke {SENSORS[sys.sensor].fw_ref_label || "@ gain 0"}</span> · 
               <span style={{ color }}>{SENSORS[sys.sensor].read_noise_hcg}e⁻</span> read noise
             </div>
           </div>
